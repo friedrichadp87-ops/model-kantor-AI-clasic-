@@ -1,0 +1,1903 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="AI Content Factory — kantor pusat produksi YouTube Shorts Bible & Inspiration.">
+  <title>AI Content Factory — Kantor Pusat</title>
+  <!-- AI Content Factory v0.5.0 — single-file source edition -->
+  <!-- ===== CSS: EDIT TAMPILAN APLIKASI DI BAGIAN INI ===== -->
+  <style>
+:root {
+  color-scheme:dark;
+  --bg:#0b1220;
+  --panel:#111c2e;
+  --panel2:#17243a;
+  --line:#26364f;
+  --text:#edf3fc;
+  --muted:#9aabc2;
+  --blue:#6ea8fe;
+  --green:#45d39a;
+  --yellow:#f5c76b;
+  --red:#ff7b85;
+  --radius:16px
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:radial-gradient(circle at 70% -10%,#1b3152 0,transparent 33%),linear-gradient(140deg,#0b1220,#101a2b 55%,#0b1220);
+  color:var(--text);
+  font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;
+  min-height:100vh
+}
+button,input,select,textarea {
+  font:inherit
+}
+button {
+  cursor:pointer
+}
+.hidden {
+  display:none!important
+}
+.muted {
+  color:var(--muted)
+}
+.eyebrow {
+  color:var(--blue);
+  font-size:10px;
+  letter-spacing:1.6px;
+  font-weight:800;
+  margin:0 0 5px
+}
+.brand-mark {
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#3977dc,#7c5ce7);
+  font-size:22px;
+  font-weight:800;
+  box-shadow:0 8px 24px #3977dc33
+}
+.setup-screen,.auth-screen {
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px
+}
+.setup-card,.auth-card {
+  width:min(100%,510px);
+  background:linear-gradient(160deg,#142239,#101b2d);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:30px;
+  box-shadow:0 25px 80px #0005
+}
+.setup-card h1,.auth-card h1 {
+  font-size:25px;
+  line-height:1.2;
+  margin:7px 0
+}
+.setup-card>.brand-mark {
+  margin-bottom:20px
+}
+.setup-steps {
+  padding-left:22px;
+  color:#cbd7e8;
+  line-height:1.8
+}
+.setup-steps li {
+  padding-left:4px
+}
+.notice {
+  padding:14px 16px;
+  border:1px solid #554526;
+  background:#2b2518;
+  color:#f2d99d;
+  border-radius:12px;
+  font-size:12px;
+  margin:17px 0
+}
+.notice p {
+  margin:5px 0 0
+}
+.notice code {
+  color:#fff
+}
+.info-notice {
+  border-color:#29486f;
+  background:#142943;
+  color:#c3d9f4
+}
+.warning-notice {
+  border-color:#554526;
+  background:#2b2518;
+  color:#f2d99d
+}
+.btn {
+  border:1px solid var(--line);
+  background:#1a2a43;
+  color:#fff;
+  border-radius:10px;
+  padding:10px 14px;
+  font-weight:650;
+  transition:.15s ease
+}
+.btn:hover {
+  filter:brightness(1.12);
+  transform:translateY(-1px)
+}
+.btn.primary {
+  background:#3977dc;
+  border-color:#3977dc
+}
+.btn.danger-outline {
+  border-color:#72414a;
+  color:#ffadb4;
+  background:#321d29
+}
+.btn.full {
+  width:100%;
+  display:block;
+  text-align:center;
+  text-decoration:none
+}
+.auth-screen {
+  align-content:center;
+  gap:22px
+}
+.auth-brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:min(100%,510px)
+}
+.auth-brand strong,.brand strong {
+  display:block;
+  font-size:14px;
+  letter-spacing:.6px
+}
+.auth-brand small,.brand small {
+  display:block;
+  color:var(--muted);
+  font-size:11px
+}
+.auth-card {
+  padding:30px
+}
+.auth-tabs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#0c1728;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:4px;
+  margin:22px 0
+}
+.auth-tab {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  border-radius:8px;
+  padding:9px
+}
+.auth-tab.active {
+  background:#233b5d;
+  color:#fff
+}
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin:0 0 14px;
+  min-width:0
+}
+.field label {
+  font-size:12px;
+  color:#c4d1e2
+}
+.field input,.field select,.field textarea,.setup-card input {
+  width:100%;
+  padding:11px 12px;
+  background:#0c1728;
+  border:1px solid var(--line);
+  border-radius:9px;
+  color:white;
+  outline:none
+}
+.field input:focus,.field select:focus,.field textarea:focus {
+  border-color:#6ea8fe;
+  box-shadow:0 0 0 3px #6ea8fe20
+}
+.field input:disabled {
+  opacity:.7
+}
+.field textarea {
+  min-height:90px;
+  resize:vertical
+}
+.text-button {
+  display:block;
+  margin:14px auto 0;
+  border:0;
+  background:transparent;
+  color:#9fc2ff;
+  font-size:12px
+}
+.form-message {
+  min-height:18px;
+  color:#f3cf80;
+  font-size:12px;
+  margin:9px 0 0
+}
+.security-note,.auth-foot {
+  color:#788ba5;
+  font-size:11px;
+  text-align:center
+}
+.auth-foot {
+  margin:0
+}
+.app {
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr);
+  min-height:100vh
+}
+.sidebar {
+  padding:23px 15px;
+  border-right:1px solid var(--line);
+  background:#0d1727;
+  display:flex;
+  flex-direction:column
+}
+.brand {
+  display:flex;
+  gap:11px;
+  align-items:center;
+  padding:4px 8px 28px
+}
+.nav-label {
+  font-size:10px;
+  color:#71839e;
+  letter-spacing:1.5px;
+  padding:10px
+}
+.nav {
+  display:grid;
+  gap:3px
+}
+.nav-button {
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#b6c4d8;
+  text-align:left;
+  padding:11px 12px;
+  border-radius:10px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  font:inherit
+}
+.nav-button span {
+  width:20px;
+  text-align:center
+}
+.nav-button.active,.nav-button:hover {
+  background:#1a2a43;
+  color:white
+}
+.sidebar-foot {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-top:auto;
+  padding:14px 10px;
+  background:#142238;
+  border:1px solid var(--line);
+  border-radius:12px
+}
+.sidebar-foot strong,.sidebar-foot small {
+  display:block;
+  font-size:11px
+}
+.sidebar-foot small {
+  color:var(--muted)
+}
+.status-dot,.pill-dot {
+  width:7px;
+  height:7px;
+  display:inline-block;
+  background:var(--green);
+  border-radius:50%;
+  flex:none
+}
+.main {
+  min-width:0;
+  padding:27px 32px 45px;
+  max-width:1680px;
+  width:100%;
+  margin:0 auto
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:26px
+}
+.topbar h1 {
+  font-size:26px;
+  margin:2px 0
+}
+.topbar p {
+  margin:0
+}
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap
+}
+.pill {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:8px 11px;
+  color:#c5d2e5;
+  font-size:11px;
+  white-space:nowrap
+}
+.pill.sunday {
+  color:#ffd99a;
+  border-color:#604a29;
+  background:#332a1c
+}
+.pill.sunday .pill-dot {
+  background:var(--yellow)
+}
+.avatar-button {
+  width:38px;
+  height:38px;
+  border:1px solid #35527b;
+  border-radius:50%;
+  background:#203b60;
+  color:#fff;
+  font-weight:800
+}
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px
+}
+.card {
+  background:linear-gradient(160deg,#142239,#101b2d);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px;
+  min-width:0
+}
+.stat-label {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:12px
+}
+.stat-number {
+  font-size:29px;
+  font-weight:760;
+  margin:10px 0 2px
+}
+.stat-note {
+  font-size:11px;
+  color:var(--muted)
+}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:25px 0 13px
+}
+.section-heading h2 {
+  font-size:17px;
+  margin:0
+}
+.section-heading p {
+  font-size:11px;
+  margin:2px 0 0
+}
+.channel-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px
+}
+.channel-card {
+  position:relative;
+  overflow:hidden
+}
+.channel-card:after {
+  content:"";
+  position:absolute;
+  width:115px;
+  height:115px;
+  border-radius:50%;
+  right:-40px;
+  top:-48px;
+  background:var(--channel-glow);
+  opacity:.12
+}
+.channel-title {
+  display:flex;
+  align-items:center;
+  gap:12px
+}
+.channel-icon {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:#243c60;
+  font-size:21px
+}
+.channel-card h3 {
+  font-size:14px;
+  margin:0
+}
+.channel-card .focus {
+  font-size:11px;
+  color:var(--muted);
+  margin:2px 0 0
+}
+.channel-card .description {
+  font-size:12px;
+  color:#c5d2e5;
+  margin:14px 0
+}
+.channel-meta {
+  display:flex;
+  justify-content:space-between;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  font-size:11px;
+  color:var(--muted);
+  gap:8px
+}
+
+.youtube-connect-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-top:12px
+}
+.youtube-connect-card { padding:18px; display:flex; flex-direction:column; gap:12px; min-width:0 }
+.youtube-connect-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px }
+.youtube-connect-title { display:flex; gap:10px; align-items:center; min-width:0 }
+.youtube-connect-title h3 { font-size:14px; margin:0 }
+.youtube-connect-title p { font-size:11px; color:var(--muted); margin:3px 0 0 }
+.youtube-connect-icon { width:40px;height:40px; flex:0 0 40px; display:grid;place-items:center;border-radius:12px;background:#3b2028;color:#ff6b75;font-size:20px }
+.youtube-connect-meta { font-size:11px;color:var(--muted);line-height:1.6; min-height:34px; overflow-wrap:anywhere }
+.youtube-connect-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto }
+.youtube-connect-actions .btn { flex:1 1 130px }
+.connection-status { display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;padding:5px 8px;border-radius:999px;background:#343a47;color:#c1cad8;white-space:nowrap }
+.connection-status.connected { background:#173a31;color:#79dfb2 }
+.connection-status.connecting { background:#49391d;color:#f4d28b }
+.connection-status.error { background:#48252a;color:#ff9ca4 }
+.worker-toolbar { display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 }
+.worker-help { font-size:12px;color:var(--muted);line-height:1.65 }
+@media(max-width:900px){.youtube-connect-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.youtube-connect-grid{grid-template-columns:1fr}.youtube-connect-actions .btn{flex-basis:100%}}
+
+.dashboard-lower {
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:17px
+}
+.agent-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px
+}
+.agent-grid.mini {
+  grid-template-columns:1fr
+}
+.agent {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px;
+  background:#142238;
+  border:1px solid #22344d;
+  border-radius:11px;
+  min-width:0
+}
+.agent-icon {
+  width:33px;
+  height:33px;
+  border-radius:9px;
+  background:#223a5b;
+  display:grid;
+  place-items:center;
+  flex:none
+}
+.agent strong {
+  font-size:12px;
+  display:block
+}
+.agent small {
+  color:var(--muted);
+  font-size:10px;
+  display:block
+}
+.agent-state {
+  margin-left:auto;
+  font-size:10px;
+  color:var(--yellow);
+  white-space:nowrap
+}
+.table-card {
+  padding:8px 13px;
+  overflow:hidden
+}
+.table-wrap {
+  width:100%;
+  overflow:auto
+}
+.data-table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:580px
+}
+.data-table th,.data-table td {
+  text-align:left;
+  padding:11px 8px;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+  vertical-align:middle
+}
+.data-table th {
+  color:var(--muted);
+  font-weight:550;
+  white-space:nowrap
+}
+.data-table td {
+  color:#dce6f4
+}
+.data-table tr:last-child td {
+  border-bottom:0
+}
+.tag {
+  font-size:10px;
+  border-radius:99px;
+  padding:4px 8px;
+  background:#24344b;
+  color:#c6d7ed;
+  white-space:nowrap;
+  display:inline-block
+}
+.tag.idea {
+  color:#a9c8ff;
+  background:#1d3556
+}
+.tag.progress {
+  color:#f4cf83;
+  background:#40351f
+}
+.tag.ready {
+  color:#c8b8ff;
+  background:#30264e
+}
+.tag.done {
+  color:#79e0b2;
+  background:#173c32
+}
+.table-actions {
+  display:flex;
+  gap:5px
+}
+.small-btn {
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#1a2a43;
+  color:#eaf1fb;
+  padding:5px 7px;
+  font-size:10px
+}
+.empty-state {
+  padding:27px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px
+}
+.calendar-card {
+  min-height:130px
+}
+.calendar-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line)
+}
+.calendar-item:last-child {
+  border-bottom:0
+}
+.calendar-date {
+  width:93px;
+  color:#a9c8ff;
+  font-size:11px;
+  flex:none
+}
+.calendar-detail {
+  flex:1;
+  min-width:0
+}
+.calendar-detail strong,.calendar-detail small {
+  display:block
+}
+.calendar-detail strong {
+  font-size:12px
+}
+.calendar-detail small {
+  font-size:10px;
+  color:var(--muted)
+}
+.settings-card {
+  max-width:760px
+}
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px
+}
+.check-row {
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  padding:14px;
+  background:#142238;
+  border:1px solid var(--line);
+  border-radius:11px;
+  margin:6px 0 18px;
+  cursor:pointer
+}
+.check-row input {
+  width:17px;
+  height:17px;
+  margin:2px 0 0;
+  accent-color:#3977dc;
+  flex:none
+}
+.check-row strong,.check-row small {
+  display:block
+}
+.check-row strong {
+  font-size:12px
+}
+.check-row small {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+  line-height:1.5
+}
+.actions {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap
+}
+.app-footer {
+  color:#71839e;
+  font-size:10px;
+  margin-top:25px
+}
+.view {
+  display:none
+}
+.view.active {
+  display:block
+}
+.mobile-nav {
+  display:none
+}
+.modal {
+  width:min(550px,calc(100% - 24px));
+  border:1px solid #30435f;
+  border-radius:17px;
+  background:#111c2e;
+  color:#edf3fc;
+  padding:23px;
+  box-shadow:0 24px 80px #0009
+}
+.modal::backdrop {
+  background:#020711cc;
+  backdrop-filter:blur(4px)
+}
+.modal-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:18px
+}
+.modal-heading h2 {
+  margin:0;
+  font-size:20px
+}
+.icon-button {
+  width:32px;
+  height:32px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#1a2a43;
+  color:#fff;
+  font-size:21px;
+  line-height:1
+}
+.modal-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:18px
+}
+.toast {
+  position:fixed;
+  z-index:20;
+  right:18px;
+  top:18px;
+  max-width:min(420px,calc(100vw - 36px));
+  padding:12px 15px;
+  border:1px solid #35527b;
+  background:#162b47;
+  color:#eaf3ff;
+  border-radius:11px;
+  box-shadow:0 12px 35px #0006;
+  opacity:0;
+  transform:translateY(-8px);
+  pointer-events:none;
+  transition:.2s
+}
+.toast.show {
+  opacity:1;
+  transform:translateY(0)
+}
+.toast.error {
+  border-color:#75404a;
+  background:#351e29;
+  color:#ffd7da
+}
+@media(max-width:1100px) {
+  .stats-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .dashboard-lower {
+    grid-template-columns:1fr
+  }
+  .main {
+    padding:22px 20px 38px
+  }
+}
+@media(max-width:760px) {
+  .app {
+    display:block
+  }
+  .sidebar {
+    display:none
+  }
+  .main {
+    padding:13px 13px 30px
+  }
+  .mobile-nav {
+    display:flex;
+    gap:5px;
+    overflow:auto;
+    margin:0 0 16px;
+    padding-bottom:4px
+  }
+  .mobile-nav .nav-button {
+    width:auto;
+    white-space:nowrap;
+    padding:9px 12px;
+    font-size:11px;
+    background:#142238
+  }
+  .mobile-nav .nav-button.active {
+    background:#27518b
+  }
+  .topbar {
+    align-items:flex-start;
+    flex-direction:column;
+    margin-bottom:20px
+  }
+  .topbar h1 {
+    font-size:22px
+  }
+  .top-actions {
+    width:100%
+  }
+  .top-actions .pill {
+    margin-right:auto
+  }
+  .channel-grid {
+    grid-template-columns:1fr
+  }
+  .agent-grid {
+    grid-template-columns:1fr
+  }
+  .form-row {
+    grid-template-columns:1fr;
+    gap:0
+  }
+  .card {
+    padding:14px
+  }
+  .section-heading {
+    align-items:flex-start;
+    flex-wrap:wrap
+  }
+  .stats-grid {
+    gap:9px
+  }
+  .stat-number {
+    font-size:25px
+  }
+  .stat-card {
+    padding:13px
+  }
+  .data-table {
+    min-width:620px
+  }
+  .auth-card,.setup-card {
+    padding:22px
+  }
+  .calendar-date {
+    width:75px
+  }
+  .avatar-button {
+    width:35px;
+    height:35px
+  }
+}
+.channel-blue {
+  --channel-glow:#4d8ce8
+}
+.channel-purple {
+  --channel-glow:#b78af2
+}
+.channel-gold {
+  --channel-glow:#e6ad57
+}
+.form-message.error-text {
+  color:#ffadb4
+}
+/* Google-only authentication */ .google-btn {
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:48px;
+  background:#fff!important;
+  border-color:#d7dce5!important;
+  color:#202124!important;
+  font-weight:700
+}
+.google-btn:hover {
+  background:#f7f8fa!important;
+  filter:none;
+  transform:translateY(-1px)
+}
+.google-btn:disabled {
+  opacity:.65;
+  cursor:wait;
+  transform:none
+}
+.google-icon {
+  width:20px;
+  height:20px;
+  flex:none
+}
+.auth-card #authMessage {
+  min-height:22px
+}
+.auth-card .security-note {
+  line-height:1.65;
+  margin-top:14px
+}
+
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="setupScreen" class="setup-screen hidden">
+    <section class="setup-card">
+      <div class="brand-mark">✦</div>
+      <p class="eyebrow">AI CONTENT FACTORY</p>
+      <h1>Koneksi Firebase perlu diperiksa</h1>
+      <p class="muted">Konfigurasi Web App sudah dimasukkan. Jika halaman ini muncul, periksa koneksi internet, Authentication, Firestore, dan konfigurasi proyek.</p>
+      <div class="notice">
+        <strong>Firebase belum berhasil diinisialisasi.</strong>
+        <p>Konfigurasi proyek <code>kantor-ai-agent-creator</code> sudah tersedia di <code>index.html (bagian konfigurasi Firebase)</code>. Pastikan provider Google Authentication dan Cloud Firestore sudah diaktifkan serta Firestore Rules sudah dipublikasikan.</p>
+      </div>
+      <ol class="setup-steps">
+        <li>Periksa Authentication → Sign-in method → Google.</li>
+        <li>Pastikan Cloud Firestore sudah dibuat.</li>
+        <li>Pastikan isi file <code>firestore.rules</code> sudah dipublikasikan.</li>
+        <li>Periksa koneksi internet dan Firebase Project ID.</li>
+        <li>Tambahkan domain situs ke Authorized domains setelah deploy Netlify.</li>
+      </ol>
+      <a class="btn primary full" href="README-ID.md">Buka panduan pemasangan</a>
+    </section>
+  </main>
+
+  <section id="authScreen" class="auth-screen hidden">
+    <div class="auth-brand">
+      <div class="brand-mark">✦</div>
+      <div><strong>AI CONTENT FACTORY</strong><small>Bible & Inspiration Shorts Office</small></div>
+    </div>
+    <div class="auth-card">
+      <p class="eyebrow">KANTOR PUSAT DIGITAL</p>
+      <h1 id="authTitle">Selamat datang</h1>
+      <p class="muted" id="authSubtitle">Masuk untuk mengelola tiga channel YouTube.</p>
+      <button id="googleSignIn" class="btn google-btn full" type="button">
+        <svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.93c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.41 37.96 46.98 31.88 46.98 24.55z"/>
+          <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.2A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Lanjutkan dengan Google</span>
+      </button>
+      <p id="authMessage" class="form-message" aria-live="polite"></p>
+      <p class="security-note">Gunakan akun Google milikmu. Pada login pertama, akun kantor AI akan dibuat otomatis. Tidak perlu mengisi formulir pendaftaran atau kata sandi baru.</p>
+    </div>
+    <p class="auth-foot">AI Content Factory · Asia/Jakarta</p>
+  </section>
+
+  <div id="appShell" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div><strong>AI CONTENT FACTORY</strong><small>Shorts Production Office</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Navigasi utama">
+        <button class="nav-button active" type="button" data-view="dashboard"><span>▦</span>Dashboard</button>
+        <button class="nav-button" type="button" data-view="channels"><span>▶</span>Channel YouTube</button>
+        <button class="nav-button" type="button" data-view="agents"><span>◈</span>AI Agent</button>
+        <button class="nav-button" type="button" data-view="production"><span>▤</span>Produksi Konten</button>
+        <button class="nav-button" type="button" data-view="calendar"><span>▦</span>Jadwal Publikasi</button>
+        <button class="nav-button" type="button" data-view="settings"><span>⚙</span>Pengaturan</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>
+        <div><strong id="sidebarStatus">Dashboard online</strong><small id="sidebarStatusDetail">Cloud database tersambung</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="mobile-nav" id="mobileNav" aria-label="Navigasi ponsel">
+        <button class="nav-button active" type="button" data-view="dashboard">Dashboard</button>
+        <button class="nav-button" type="button" data-view="channels">Channel</button>
+        <button class="nav-button" type="button" data-view="agents">Agent</button>
+        <button class="nav-button" type="button" data-view="production">Produksi</button>
+        <button class="nav-button" type="button" data-view="calendar">Jadwal</button>
+        <button class="nav-button" type="button" data-view="settings">Setelan</button>
+      </div>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">KANTOR PUSAT / CONTENT OPERATIONS</p>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p class="muted" id="todayText"></p>
+        </div>
+        <div class="top-actions">
+          <span id="modePill" class="pill"><span class="pill-dot"></span> Dashboard online</span>
+          <button class="btn primary" id="quickAdd" type="button">＋ Konten Baru</button>
+          <button class="avatar-button" id="userMenu" type="button" title="Akun" aria-label="Akun">A</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboard">
+        <div class="stats-grid">
+          <article class="card stat-card"><div class="stat-label"><span>Total Channel</span><span>▶</span></div><div class="stat-number" id="statChannels">3</div><div class="stat-note">Channel dalam pengelolaan</div></article>
+          <article class="card stat-card"><div class="stat-label"><span>Ide & Konten</span><span>✎</span></div><div class="stat-number" id="statContent">0</div><div class="stat-note">Item di pipeline produksi</div></article>
+          <article class="card stat-card"><div class="stat-label"><span>Siap Publikasi</span><span>◷</span></div><div class="stat-number" id="statReady">0</div><div class="stat-note">Belum diunggah otomatis</div></article>
+          <article class="card stat-card"><div class="stat-label"><span>Catatan Terbit</span><span>✓</span></div><div class="stat-number" id="statPublished">0</div><div class="stat-note">Catatan manual pemilik</div></article>
+        </div>
+
+        <div class="section-heading"><div><h2>Portofolio Channel</h2><p class="muted">Tiga identitas konten yang berbeda.</p></div><button class="btn" type="button" data-go="channels">Kelola channel →</button></div>
+        <div class="channel-grid" id="channelCards"></div>
+
+        <div class="dashboard-lower">
+          <div>
+            <div class="section-heading"><div><h2>Antrean Produksi Terbaru</h2><p class="muted">Konten yang disimpan di cloud.</p></div><button class="btn" type="button" data-go="production">Lihat semua →</button></div>
+            <div class="card table-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Judul konten</th><th>Channel</th><th>Status</th></tr></thead><tbody id="recentJobs"></tbody></table></div></div>
+          </div>
+          <div>
+            <div class="section-heading"><div><h2>Tim AI</h2><p class="muted">10 posisi yang direncanakan.</p></div><button class="btn" type="button" data-go="agents">Lihat tim →</button></div>
+            <div class="card"><div class="agent-grid mini" id="miniAgents"></div></div>
+          </div>
+        </div>
+        <div class="notice info-notice"><strong>Status tahap ini:</strong> dashboard, login, sinkronisasi data, dan antrean konten sudah disiapkan. Model AI, mesin render video, dan upload YouTube belum diaktifkan. Status ini tidak boleh dianggap sebagai bukti video telah dibuat atau diunggah.</div>
+      </section>
+
+      <section class="view" id="channels">
+        <div class="section-heading"><div><h2>Pengelolaan Channel</h2><p class="muted">Profil, akun Google pemilik, dan status koneksi setiap channel.</p></div></div>
+        <div class="channel-grid" id="allChannels"></div>
+        <div class="section-heading"><div><h2>Hubungkan akun YouTube</h2><p class="muted">Setiap tombol akan meminta login Google yang berbeda sesuai pemilik channel.</p></div><span class="pill" id="workerStatusPill">Worker belum diperiksa</span></div>
+        <div class="worker-toolbar">
+          <p class="worker-help">Pastikan Windows Production Worker berjalan di komputer ini. Saat menekan tombol Hubungkan, browser akan membuka proses persetujuan Google untuk channel yang dipilih.</p>
+          <button class="btn" id="checkWorkerButton" type="button">Periksa Worker</button>
+        </div>
+        <div class="youtube-connect-grid" id="youtubeConnections"></div>
+        <div class="notice info-notice" id="channelConnectionHelp"><strong>Belum terhubung?</strong> Simpan OAuth Client ID di menu Pengaturan, pasang file OAuth Desktop Client pada worker Windows, lalu jalankan <code>START-WORKER.bat</code>. Dashboard tetap online, tetapi koneksi YouTube memerlukan worker lokal.</div>
+      </section>
+
+      <section class="view" id="agents">
+        <div class="section-heading"><div><h2>Struktur Karyawan AI</h2><p class="muted">Daftar peran untuk tahapan otomasi berikutnya.</p></div><span class="pill">10 posisi direncanakan</span></div>
+        <div class="card"><div class="agent-grid" id="allAgents"></div></div>
+        <div class="notice">Nama dan tugas agen saat ini merupakan rancangan organisasi. Belum ada agen yang menjalankan tugas AI di latar belakang.</div>
+      </section>
+
+      <section class="view" id="production">
+        <div class="section-heading"><div><h2>Pipeline Produksi</h2><p class="muted">Tambah ide, ubah status, dan simpan jadwal target.</p></div><button class="btn primary" id="addJob" type="button">＋ Tambah konten</button></div>
+        <div class="card table-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Judul konten</th><th>Channel</th><th>Format</th><th>Status</th><th>Tanggal target</th><th>Aksi</th></tr></thead><tbody id="allJobs"></tbody></table></div><div class="empty-state" id="noJobs">Belum ada ide konten. Tambahkan ide pertama untuk memulai pipeline.</div></div>
+        <div class="section-heading"><div><h2>Cadangan data</h2><p class="muted">Unduh salinan data konten yang tersimpan di akun ini.</p></div><button class="btn" id="exportData" type="button">Unduh backup JSON</button></div>
+      </section>
+
+      <section class="view" id="calendar">
+        <div class="section-heading"><div><h2>Jadwal Publikasi</h2><p class="muted">Tanggal target konten, bukan jadwal upload YouTube yang sudah terhubung.</p></div><button class="btn" type="button" data-go="production">Kelola konten →</button></div>
+        <div class="card calendar-card" id="calendarList"></div>
+      </section>
+
+      <section class="view" id="settings">
+        <div class="section-heading"><div><h2>Pengaturan Kantor</h2><p class="muted">Preferensi operasional dan kebijakan hari libur.</p></div></div>
+        <div class="card settings-card">
+          <div class="field"><label for="officeName">Nama kantor</label><input id="officeName" maxlength="60" value="AI Content Factory"></div>
+          <div class="form-row">
+            <div class="field"><label for="dailyTarget">Target Shorts / channel / hari</label><select id="dailyTarget"><option value="1">1 video</option><option value="2">2 video</option><option value="3">3 video</option><option value="4">4 video</option><option value="5">5 video</option></select></div>
+            <div class="field"><label for="publishMode">Kebijakan publikasi</label><select id="publishMode"><option value="auto_after_checks">Otomatis setelah pemeriksaan kualitas</option><option value="owner_approval">Perlu persetujuan pemilik</option></select></div>
+          </div>
+          <div class="field"><label for="timezone">Zona waktu</label><input id="timezone" value="Asia/Jakarta (WIB)" disabled></div>
+          <label class="check-row"><input id="pauseSunday" type="checkbox"><span><strong>Liburkan seluruh pekerjaan AI setiap hari Minggu</strong><small>Pengaturan ini menjadi kebijakan untuk worker AI saat modul worker dipasang. Dashboard tetap dapat dibuka. Pada versi ini belum ada proses AI latar belakang yang perlu dihentikan.</small></span></label>
+          <div class="actions"><button class="btn primary" id="saveSettings" type="button">Simpan pengaturan</button><button class="btn danger-outline" id="signOut" type="button">Keluar akun</button></div>
+          <p id="settingsMessage" class="form-message" aria-live="polite"></p>
+        </div>
+        <div class="section-heading"><div><h2>Integrasi YouTube API</h2><p class="muted">Simpan satu OAuth Client ID untuk dipakai worker Windows pada tiga channel.</p></div></div>
+        <div class="card settings-card">
+          <div class="field">
+            <label for="youtubeClientId">Google OAuth Client ID</label>
+            <input id="youtubeClientId" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="512" placeholder="123456789-xxxxxxxx.apps.googleusercontent.com">
+            <small class="muted">Gunakan Client ID dari OAuth Client bertipe Desktop App. Masukkan Client ID saja, bukan Client Secret atau isi file JSON.</small>
+          </div>
+          <div class="actions"><button class="btn primary" id="saveYoutubeOAuth" type="button">Simpan OAuth Client ID</button></div>
+          <p id="youtubeOAuthMessage" class="form-message" aria-live="polite">Belum ada OAuth Client ID yang disimpan.</p>
+          <div class="notice info-notice"><strong>Catatan:</strong> menyimpan Client ID hanya menyimpan konfigurasi. Fitur OAuth, pengamanan token, koneksi Gmail channel, dan upload YouTube akan diaktifkan melalui Windows Production Worker pada tahap berikutnya.</div>
+        </div>
+        <div class="notice warning-notice"><strong>Privasi:</strong> data konten tersimpan di Firestore pada ruang milik UID akun yang sedang masuk. OAuth Client ID adalah identifier aplikasi. Jangan menaruh Client Secret, refresh token YouTube, access token, password, atau private key di Firestore maupun halaman ini.</div>
+      </section>
+
+      <footer class="app-footer">AI Content Factory · Netlify + Firebase · Single-file Edition v0.7.0</footer>
+    </main>
+  </div>
+
+  <dialog id="jobDialog" class="modal">
+    <form id="jobForm">
+      <div class="modal-heading"><div><p class="eyebrow">PIPELINE PRODUKSI</p><h2>Tambah konten</h2></div><button class="icon-button" type="button" id="closeDialog" aria-label="Tutup">×</button></div>
+      <div class="field"><label for="jobTitle">Judul / ide konten</label><input id="jobTitle" required maxlength="120" placeholder="Contoh: Daud dan Goliat — keberanian dalam iman"></div>
+      <div class="form-row">
+        <div class="field"><label for="jobChannel">Channel</label><select id="jobChannel"><option value="bible-stories-3d">Bible Stories 3D</option><option value="daily-faith-inspiration">Daily Faith & Inspiration</option><option value="bible-facts-mysteries">Bible Facts & Mysteries</option></select></div>
+        <div class="field"><label for="jobFormat">Format</label><select id="jobFormat"><option>YouTube Shorts</option><option>Shorts narasi</option><option>Fakta Alkitab</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="jobStatus">Status</label><select id="jobStatus"><option value="Ide">Ide</option><option value="Dalam Produksi">Dalam Produksi</option><option value="Siap Publikasi">Siap Publikasi</option><option value="Sudah Terbit (manual)">Sudah Terbit (catatan manual)</option></select></div>
+        <div class="field"><label for="jobDate">Tanggal target</label><input id="jobDate" type="date"></div>
+      </div>
+      <div class="field"><label for="jobNotes">Catatan / pesan cerita</label><textarea id="jobNotes" maxlength="2000" placeholder="Pesan utama, ayat rujukan, atau arahan visual..."></textarea></div>
+      <div class="modal-actions"><button class="btn" type="button" id="cancelDialog">Batal</button><button class="btn primary" type="submit" id="saveJob">Simpan ke cloud</button></div>
+    </form>
+  </dialog>
+
+  <!-- ===== JAVASCRIPT: KONFIGURASI FIREBASE + LOGIKA APLIKASI ===== -->
+  <script type="module">
+// ============================================================
+// KONFIGURASI FIREBASE WEB APP
+// Untuk mengganti proyek Firebase, edit object firebaseConfig ini.
+// Web API key bukan private key. Jangan masukkan service account,
+// OAuth client secret, refresh token YouTube, atau secret AI di sini.
+// ============================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyDhfi45DsuEskEHi8k69YNeWvJELvJen3Q",
+  authDomain: "kantor-ai-agent-creator.firebaseapp.com",
+  projectId: "kantor-ai-agent-creator",
+  storageBucket: "kantor-ai-agent-creator.firebasestorage.app",
+  messagingSenderId: "435807483056",
+  appId: "1:435807483056:web:6a1242c32de797ff107775",
+  measurementId: "G-XSH5N1KF8G"
+};
+const firebaseConfigured = Object.values(firebaseConfig).every((value) =>
+  typeof value === 'string' && value.length > 0
+);
+
+// Firebase SDK dimuat hanya setelah konfigurasi tersedia.
+let initializeApp, getAuth, onAuthStateChanged, GoogleAuthProvider;
+let signInWithPopup, signInWithRedirect, getRedirectResult, signOut;
+let googleProvider;
+let getFirestore, doc, getDoc, setDoc, collection, addDoc, updateDoc, deleteDoc;
+let query, orderBy, onSnapshot, serverTimestamp;
+
+const $ = (id) => document.getElementById(id);
+const CHANNELS = [
+  { id: 'bible-stories-3d', name: 'Bible Stories 3D', description: 'Cerita Alkitab animasi 3D untuk anak dan keluarga.', focus: 'Animasi Alkitab', icon: '📖', color: 'blue' },
+  { id: 'daily-faith-inspiration', name: 'Daily Faith & Inspiration', description: 'Renungan singkat, iman, pengharapan, dan kisah inspiratif.', focus: 'Renungan & inspirasi', icon: '🌅', color: 'purple' },
+  { id: 'bible-facts-mysteries', name: 'Bible Facts & Mysteries', description: 'Fakta, sejarah, tokoh, tempat, dan konteks Alkitab.', focus: 'Edukasi Alkitab', icon: '🔎', color: 'gold' }
+];
+const AGENTS = [
+  ['CEO Agent', 'Koordinasi dan pembagian tugas', '👔'],
+  ['Trend Researcher', 'Riset topik dan peluang konten', '📡'],
+  ['Bible Researcher', 'Pemeriksaan sumber dan konteks Alkitab', '📚'],
+  ['Scriptwriter', 'Naskah, hook, dan penutup', '✍️'],
+  ['Storyboard Artist', 'Urutan adegan dan arahan visual', '🎬'],
+  ['Image Generator', 'Pembuatan aset gambar', '🖼️'],
+  ['Video Generator', 'Pembuatan klip video', '🎞️'],
+  ['Voice Artist', 'Narasi dan karakter suara', '🎙️'],
+  ['Video Editor', 'Editing, subtitle, dan audio', '✂️'],
+  ['SEO & Publisher', 'Metadata, publikasi, dan analitik', '📈']
+];
+const DEFAULT_SETTINGS = {
+  officeName: 'AI Content Factory',
+  dailyTarget: 1,
+  publishMode: 'auto_after_checks',
+  timezone: 'Asia/Jakarta',
+  pauseSunday: true
+};
+const STATUS_ORDER = ['Ide', 'Dalam Produksi', 'Siap Publikasi', 'Sudah Terbit (manual)'];
+const STATUS_LABEL = {
+  'Ide': 'Ide',
+  'Dalam Produksi': 'Dalam produksi',
+  'Siap Publikasi': 'Siap publikasi',
+  'Sudah Terbit (manual)': 'Terbit (catatan manual)'
+};
+const STATUS_CLASS = {
+  'Ide': 'idea',
+  'Dalam Produksi': 'progress',
+  'Siap Publikasi': 'ready',
+  'Sudah Terbit (manual)': 'done'
+};
+
+let auth;
+let db;
+let currentUser = null;
+let jobs = [];
+let settings = { ...DEFAULT_SETTINGS };
+let stopJobsListener = null;
+let stopSettingsListener = null;
+let stopYoutubeOAuthListener = null;
+let stopChannelsListener = null;
+let savedYoutubeClientId = '';
+let channelConnections = {};
+let activeConnectRequests = new Set();
+let toastTimer = null;
+const YOUTUBE_WORKER_BASE = 'http://127.0.0.1:8765';
+
+function showToast(message, isError = false) {
+  const toast = $('toast');
+  toast.textContent = message;
+  toast.classList.toggle('error', isError);
+  toast.classList.add('show');
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3600);
+}
+
+function setAuthMessage(message, isError = false) {
+  const node = $('authMessage');
+  node.textContent = message;
+  node.classList.toggle('error-text', isError);
+}
+
+function explainAuthError(error) {
+  const code = error?.code || '';
+  const messages = {
+    'auth/operation-not-allowed': 'Login Google belum diaktifkan. Buka Firebase Authentication → Sign-in method → Google, lalu aktifkan.',
+    'auth/unauthorized-domain': 'Domain website ini belum ditambahkan ke Firebase Authentication → Settings → Authorized domains.',
+    'auth/popup-blocked': 'Popup login Google diblokir browser. Izinkan popup untuk situs ini lalu coba lagi.',
+    'auth/popup-closed-by-user': 'Jendela login Google ditutup sebelum proses selesai. Silakan coba lagi.',
+    'auth/cancelled-popup-request': 'Permintaan login dibatalkan karena ada jendela login lain yang terbuka.',
+    'auth/network-request-failed': 'Koneksi internet bermasalah. Periksa jaringan lalu coba lagi.',
+    'auth/web-storage-unsupported': 'Browser membatasi penyimpanan yang diperlukan untuk login. Coba gunakan Chrome atau Edge terbaru.',
+    'auth/too-many-requests': 'Terlalu banyak percobaan login. Tunggu beberapa saat lalu coba lagi.',
+    'auth/account-exists-with-different-credential': 'Email Google ini sudah terdaftar dengan metode login lain. Hubungi pengelola untuk pemeriksaan akun.',
+    'auth/internal-error': 'Firebase mengalami kesalahan internal. Periksa konfigurasi provider Google dan coba lagi.'
+  };
+  return messages[code] || `Login Google gagal (${code || 'error'}). Periksa konfigurasi Firebase dan koneksi internet.`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[char]));
+}
+
+function formatDate(value) {
+  if (!value) return 'Belum dijadwalkan';
+  const date = new Date(`${value}T00:00:00+07:00`);
+  if (Number.isNaN(date.getTime())) return escapeHtml(value);
+  return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(date);
+}
+
+function isSundayInJakarta() {
+  return new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Asia/Jakarta' }).format(new Date()) === 'Sun';
+}
+
+function updateOperatingMode() {
+  const sundayPause = Boolean(settings.pauseSunday && isSundayInJakarta());
+  const pill = $('modePill');
+  const statusText = sundayPause ? 'Minggu · kebijakan jeda worker' : 'Dashboard online';
+  pill.innerHTML = `<span class="pill-dot"></span>${statusText}`;
+  pill.classList.toggle('sunday', sundayPause);
+  $('sidebarStatus').textContent = sundayPause ? 'Mode Minggu' : 'Dashboard online';
+  $('sidebarStatusDetail').textContent = sundayPause ? 'Kebijakan jeda worker aktif' : 'Cloud database tersambung';
+}
+
+function channelName(channelId) {
+  return CHANNELS.find((item) => item.id === channelId)?.name || 'Channel tidak dikenal';
+}
+
+function makeChannelCards(targetId) {
+  const target = $(targetId);
+  target.innerHTML = CHANNELS.map((channel) => {
+    const count = jobs.filter((job) => job.channelId === channel.id).length;
+    return `<article class="card channel-card channel-${channel.color}">
+      <div class="channel-title"><div class="channel-icon">${channel.icon}</div><div><h3>${escapeHtml(channel.name)}</h3><p class="focus">${escapeHtml(channel.focus)}</p></div></div>
+      <p class="description">${escapeHtml(channel.description)}</p>
+      <div class="channel-meta"><span>Konten: ${count}</span><span>${channelConnections[channel.id]?.connectionStatus === 'connected' ? 'Terhubung ke YouTube' : 'Belum terhubung'}</span></div>
+    </article>`;
+  }).join('');
+}
+
+
+function connectionBadge(status) {
+  if (status === 'connected') return '<span class="connection-status connected">● Terhubung</span>';
+  if (status === 'connecting') return '<span class="connection-status connecting">● Menunggu Google</span>';
+  if (status === 'error') return '<span class="connection-status error">● Perlu diperiksa</span>';
+  if (status === 'needs_reauth') return '<span class="connection-status error">● Perlu login ulang</span>';
+  return '<span class="connection-status">● Belum terhubung</span>';
+}
+
+function renderYoutubeConnections() {
+  const target = $('youtubeConnections');
+  if (!target) return;
+  target.innerHTML = CHANNELS.map((channel) => {
+    const saved = channelConnections[channel.id] || {};
+    const status = saved.connectionStatus || 'not_connected';
+    const busy = activeConnectRequests.has(channel.id);
+    const connectedInfo = status === 'connected'
+      ? `<strong>${escapeHtml(saved.youtubeChannelName || saved.youtubeChannelId || channel.name)}</strong><br>Akun Google: ${escapeHtml(saved.connectedGoogleEmail || 'Tidak tersedia')}<br>Channel ID: ${escapeHtml(saved.youtubeChannelId || '-')}`
+      : status === 'connecting'
+        ? 'Selesaikan pemilihan akun dan persetujuan Google pada jendela browser yang terbuka.'
+        : status === 'error'
+          ? escapeHtml(saved.lastConnectionError || 'Koneksi gagal. Periksa Worker dan coba lagi.')
+          : 'Belum ada akun YouTube yang dihubungkan untuk channel ini.';
+    const canConnect = Boolean(savedYoutubeClientId);
+    const buttonLabel = busy ? 'Menghubungkan…' : (status === 'connected' ? 'Hubungkan ulang akun' : 'Login & Hubungkan Google');
+    return `<article class="card youtube-connect-card">
+      <div class="youtube-connect-head">
+        <div class="youtube-connect-title"><div class="youtube-connect-icon">▶</div><div><h3>${escapeHtml(channel.name)}</h3><p>${escapeHtml(channel.focus)}</p></div></div>
+        ${connectionBadge(status)}
+      </div>
+      <div class="youtube-connect-meta">${connectedInfo}</div>
+      <div class="youtube-connect-actions">
+        <button class="btn primary" type="button" data-connect-channel="${escapeHtml(channel.id)}" ${busy || !canConnect ? 'disabled' : ''}>${buttonLabel}</button>
+        <button class="btn" type="button" data-refresh-channel="${escapeHtml(channel.id)}">Perbarui status</button>
+      </div>
+      ${!canConnect ? '<small class="muted">Masukkan OAuth Client ID di Pengaturan terlebih dahulu.</small>' : ''}
+    </article>`;
+  }).join('');
+}
+
+async function getWorkerJson(path, options = {}) {
+  if (!currentUser) throw new Error('Silakan login ke AI Content Factory terlebih dahulu.');
+  const idToken = await currentUser.getIdToken();
+  const response = await fetch(`${YOUTUBE_WORKER_BASE}${path}`, {
+    ...options,
+    mode: 'cors',
+    headers: {
+      ...(options.headers || {}),
+      Authorization: `Bearer ${idToken}`,
+      ...(options.body ? { 'Content-Type': 'application/json' } : {})
+    }
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.message || `Worker merespons HTTP ${response.status}.`);
+  return result;
+}
+
+async function checkYoutubeWorker() {
+  const pill = $('workerStatusPill');
+  if (!pill) return false;
+  pill.textContent = 'Memeriksa worker…';
+  try {
+    const response = await fetch(`${YOUTUBE_WORKER_BASE}/health`, { mode: 'cors', cache: 'no-store' });
+    if (!response.ok) throw new Error('Worker tidak merespons.');
+    const data = await response.json();
+    pill.textContent = data.status === 'online' ? 'Worker Windows online' : 'Worker tidak siap';
+    pill.classList.toggle('connected', data.status === 'online');
+    return data.status === 'online';
+  } catch (error) {
+    pill.textContent = 'Worker belum berjalan';
+    pill.classList.remove('connected');
+    return false;
+  }
+}
+
+async function saveConnectedChannelToFirestore(channel, workerResult) {
+  if (!currentUser) throw new Error('Sesi kantor AI sudah berakhir. Login kembali.');
+  const channelRef = doc(db, 'users', currentUser.uid, 'channels', channel.id);
+  const existing = await getDoc(channelRef);
+  const data = {
+    channelId: channel.id,
+    channelName: channel.name,
+    connectionStatus: 'connected',
+    youtubeChannelId: workerResult.youtubeChannelId,
+    connectedGoogleEmail: workerResult.connectedGoogleEmail || '',
+    connectedAt: serverTimestamp(),
+    lastSyncedAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  };
+  if (workerResult.youtubeChannelName) data.youtubeChannelName = workerResult.youtubeChannelName;
+  if (workerResult.handle) data.handle = workerResult.handle;
+  if (workerResult.customUrl) data.customUrl = workerResult.customUrl;
+  if (workerResult.thumbnailUrl) data.thumbnailUrl = workerResult.thumbnailUrl;
+  if (Number.isSafeInteger(workerResult.subscriberCount) && workerResult.subscriberCount >= 0) data.subscriberCount = workerResult.subscriberCount;
+  if (!existing.exists()) data.createdAt = serverTimestamp();
+  await setDoc(channelRef, data, { merge: true });
+}
+
+async function refreshYoutubeChannelStatus(channelId) {
+  const channel = CHANNELS.find((item) => item.id === channelId);
+  if (!channel) return;
+  try {
+    const result = await getWorkerJson(`/api/youtube/status?channelId=${encodeURIComponent(channelId)}`);
+    if (result.connection?.ownerUid && result.connection.ownerUid !== currentUser.uid) {
+      showToast('Worker ini menyimpan koneksi milik workspace Google lain.', true);
+      return;
+    }
+    if (result.connection?.status === 'connected') {
+      await saveConnectedChannelToFirestore(channel, result.connection);
+      channelConnections[channelId] = {
+        ...(channelConnections[channelId] || {}),
+        channelId,
+        channelName: channel.name,
+        connectionStatus: 'connected',
+        youtubeChannelId: result.connection.youtubeChannelId,
+        youtubeChannelName: result.connection.youtubeChannelName,
+        connectedGoogleEmail: result.connection.connectedGoogleEmail,
+        handle: result.connection.handle || '',
+        customUrl: result.connection.customUrl || '',
+        thumbnailUrl: result.connection.thumbnailUrl || '',
+        subscriberCount: result.connection.subscriberCount || 0
+      };
+      renderYoutubeConnections();
+      render();
+      showToast(`${channel.name} berhasil disinkronkan.`);
+    } else if (result.connection?.status === 'error') {
+      channelConnections[channelId] = { ...(channelConnections[channelId] || {}), connectionStatus: 'error', lastConnectionError: result.connection.message || 'Koneksi gagal.' };
+      renderYoutubeConnections();
+      showToast(result.connection.message || 'Koneksi YouTube gagal.', true);
+    } else {
+      showToast('Belum ada koneksi baru. Selesaikan login Google di jendela worker.');
+    }
+  } catch (error) {
+    showToast(`Tidak dapat memeriksa status: ${error.message}`, true);
+  }
+}
+
+async function connectYoutubeChannel(channelId) {
+  const channel = CHANNELS.find((item) => item.id === channelId);
+  if (!channel || !currentUser) return;
+  if (!savedYoutubeClientId) {
+    showToast('Simpan OAuth Client ID di menu Pengaturan terlebih dahulu.', true);
+    showView('settings');
+    return;
+  }
+  if (activeConnectRequests.has(channelId)) return;
+  activeConnectRequests.add(channelId);
+  channelConnections[channelId] = { ...(channelConnections[channelId] || {}), connectionStatus: 'connecting' };
+  renderYoutubeConnections();
+  try {
+    const result = await getWorkerJson('/api/youtube/connect', {
+      method: 'POST',
+      body: JSON.stringify({ channelId, channelName: channel.name, clientId: savedYoutubeClientId })
+    });
+    showToast(result.message || `Proses login Google untuk ${channel.name} dimulai.`);
+    const startedAt = Date.now();
+    let finished = false;
+    while (Date.now() - startedAt < 5 * 60 * 1000 && currentUser) {
+      await new Promise((resolve) => window.setTimeout(resolve, 2500));
+      const status = await getWorkerJson(`/api/youtube/status?channelId=${encodeURIComponent(channelId)}`);
+      const connection = status.connection;
+      if (connection?.ownerUid && connection.ownerUid !== currentUser.uid) throw new Error('Koneksi worker dimiliki workspace lain.');
+      if (connection?.status === 'connected') {
+        await saveConnectedChannelToFirestore(channel, connection);
+        channelConnections[channelId] = {
+          ...(channelConnections[channelId] || {}),
+          connectionStatus: 'connected', youtubeChannelId: connection.youtubeChannelId,
+          youtubeChannelName: connection.youtubeChannelName,
+          connectedGoogleEmail: connection.connectedGoogleEmail,
+          handle: connection.handle || '', customUrl: connection.customUrl || '',
+          thumbnailUrl: connection.thumbnailUrl || '', subscriberCount: connection.subscriberCount || 0
+        };
+        renderYoutubeConnections();
+        render();
+        showToast(`${channel.name} berhasil dihubungkan ke ${connection.connectedGoogleEmail || 'akun Google'}.`);
+        finished = true;
+        break;
+      }
+      if (connection?.status === 'error') throw new Error(connection.message || 'Google OAuth gagal.');
+    }
+    if (!finished) showToast('Proses login belum selesai. Setelah menyetujui Google, tekan Perbarui status.');
+  } catch (error) {
+    console.error('Connect YouTube channel:', error);
+    channelConnections[channelId] = { ...(channelConnections[channelId] || {}), connectionStatus: 'error', lastConnectionError: error.message };
+    renderYoutubeConnections();
+    showToast(error.message || 'Tidak dapat memulai koneksi YouTube.', true);
+  } finally {
+    activeConnectRequests.delete(channelId);
+    renderYoutubeConnections();
+  }
+}
+
+function makeAgentCards(targetId, limit = AGENTS.length) {
+  $(targetId).innerHTML = AGENTS.slice(0, limit).map((agent) => `
+    <div class="agent"><div class="agent-icon">${agent[2]}</div><div><strong>${escapeHtml(agent[0])}</strong><small>${escapeHtml(agent[1])}</small></div><span class="agent-state">Direncanakan</span></div>
+  `).join('');
+}
+
+function makeStatusTag(status) {
+  const safeStatus = STATUS_LABEL[status] || status;
+  const css = STATUS_CLASS[status] || 'idea';
+  return `<span class="tag ${css}">${escapeHtml(safeStatus)}</span>`;
+}
+
+function render() {
+  $('statChannels').textContent = CHANNELS.length;
+  $('statContent').textContent = jobs.length;
+  $('statReady').textContent = jobs.filter((job) => job.status === 'Siap Publikasi').length;
+  $('statPublished').textContent = jobs.filter((job) => job.status === 'Sudah Terbit (manual)').length;
+
+  makeChannelCards('channelCards');
+  makeChannelCards('allChannels');
+  renderYoutubeConnections();
+  makeAgentCards('miniAgents', 4);
+  makeAgentCards('allAgents');
+
+  const recent = jobs.slice(0, 5);
+  $('recentJobs').innerHTML = recent.length ? recent.map((job) => `
+    <tr><td><strong>${escapeHtml(job.title)}</strong></td><td>${escapeHtml(channelName(job.channelId))}</td><td>${makeStatusTag(job.status)}</td></tr>
+  `).join('') : '<tr><td colspan="3" class="empty-state">Belum ada antrean produksi.</td></tr>';
+
+  $('allJobs').innerHTML = jobs.map((job) => `
+    <tr>
+      <td><strong>${escapeHtml(job.title)}</strong>${job.notes ? `<br><span class="muted">${escapeHtml(job.notes.slice(0, 90))}${job.notes.length > 90 ? '…' : ''}</span>` : ''}</td>
+      <td>${escapeHtml(channelName(job.channelId))}</td>
+      <td>${escapeHtml(job.format)}</td>
+      <td>${makeStatusTag(job.status)}</td>
+      <td>${formatDate(job.targetDate)}</td>
+      <td><div class="table-actions"><button class="small-btn" type="button" data-action="cycle" data-id="${escapeHtml(job.id)}">Ubah status</button><button class="small-btn" type="button" data-action="delete" data-id="${escapeHtml(job.id)}">Hapus</button></div></td>
+    </tr>
+  `).join('');
+  $('noJobs').classList.toggle('hidden', jobs.length > 0);
+
+  const scheduled = jobs.filter((job) => job.targetDate).slice().sort((a, b) => a.targetDate.localeCompare(b.targetDate));
+  $('calendarList').innerHTML = scheduled.length ? scheduled.map((job) => `
+    <div class="calendar-item"><div class="calendar-date">${formatDate(job.targetDate)}</div><div class="calendar-detail"><strong>${escapeHtml(job.title)}</strong><small>${escapeHtml(channelName(job.channelId))} · ${escapeHtml(job.format)}</small></div>${makeStatusTag(job.status)}</div>
+  `).join('') : '<div class="empty-state">Belum ada tanggal target. Tambahkan konten dan tanggal rencana publikasi.</div>';
+
+  updateOperatingMode();
+}
+
+function showView(viewId) {
+  document.querySelectorAll('.view').forEach((view) => view.classList.toggle('active', view.id === viewId));
+  document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === viewId));
+  const titles = {
+    dashboard: 'Dashboard', channels: 'Channel YouTube', agents: 'AI Agent',
+    production: 'Produksi Konten', calendar: 'Jadwal Publikasi', settings: 'Pengaturan'
+  };
+  $('pageTitle').textContent = titles[viewId] || 'Dashboard';
+}
+
+function applySettingsToForm() {
+  $('officeName').value = settings.officeName || DEFAULT_SETTINGS.officeName;
+  $('dailyTarget').value = String(settings.dailyTarget || DEFAULT_SETTINGS.dailyTarget);
+  $('publishMode').value = settings.publishMode || DEFAULT_SETTINGS.publishMode;
+  $('pauseSunday').checked = settings.pauseSunday !== false;
+}
+
+function applyYoutubeOAuthToForm(config) {
+  const input = $('youtubeClientId');
+  const message = $('youtubeOAuthMessage');
+  if (!input || !message) return;
+  input.value = config?.clientId || '';
+  savedYoutubeClientId = config?.clientId || '';
+  renderYoutubeConnections();
+  if (config?.clientId) {
+    message.textContent = `OAuth Client ID tersimpan (${config.clientType || 'desktop'}). Koneksi channel dan upload belum diaktifkan.`;
+    message.classList.remove('error-text');
+  } else {
+    message.textContent = 'Belum ada OAuth Client ID yang disimpan.';
+    message.classList.remove('error-text');
+  }
+}
+
+async function saveYoutubeOAuthConfig() {
+  if (!currentUser) return;
+  const input = $('youtubeClientId');
+  const message = $('youtubeOAuthMessage');
+  const button = $('saveYoutubeOAuth');
+  const clientId = input.value.trim();
+  const validClientId = /^[0-9]+(?:-[A-Za-z0-9_-]+)?\.apps\.googleusercontent\.com$/.test(clientId);
+
+  if (!validClientId) {
+    message.textContent = 'Client ID belum valid. Salin nilai client_id dari OAuth Desktop Client; biasanya berakhiran .apps.googleusercontent.com.';
+    message.classList.add('error-text');
+    input.focus();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Menyimpan…';
+  message.textContent = 'Menyimpan konfigurasi ke Firestore…';
+  message.classList.remove('error-text');
+  try {
+    await setDoc(doc(db, 'users', currentUser.uid, 'settings', 'youtubeOAuth'), {
+      clientId,
+      clientType: 'desktop',
+      provider: 'google',
+      status: 'configured',
+      updatedAt: serverTimestamp()
+    });
+    message.textContent = 'OAuth Client ID berhasil disimpan ke Firestore. Worker belum terhubung dan belum ada video yang diunggah.';
+    showToast('OAuth Client ID tersimpan.');
+  } catch (error) {
+    console.error('Save YouTube OAuth config:', error);
+    message.textContent = 'Gagal menyimpan OAuth Client ID. Pastikan Firestore Rules v1.1 sudah dipublikasikan.';
+    message.classList.add('error-text');
+    showToast('Konfigurasi OAuth gagal disimpan.', true);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Simpan OAuth Client ID';
+  }
+}
+
+function stopCloudListeners() {
+  if (typeof stopJobsListener === 'function') stopJobsListener();
+  if (typeof stopSettingsListener === 'function') stopSettingsListener();
+  if (typeof stopYoutubeOAuthListener === 'function') stopYoutubeOAuthListener();
+  if (typeof stopChannelsListener === 'function') stopChannelsListener();
+  stopJobsListener = null;
+  stopSettingsListener = null;
+  stopYoutubeOAuthListener = null;
+  stopChannelsListener = null;
+}
+
+async function ensureUserDocuments(user) {
+  const profileRef = doc(db, 'users', user.uid);
+  const profileSnapshot = await getDoc(profileRef);
+  if (!profileSnapshot.exists()) {
+    const guessedName = user.displayName || (user.email ? user.email.split('@')[0] : 'Pemilik');
+    await setDoc(profileRef, {
+      email: user.email || '',
+      displayName: guessedName.slice(0, 80),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+  }
+
+  const officeRef = doc(db, 'users', user.uid, 'settings', 'office');
+  const officeSnapshot = await getDoc(officeRef);
+  if (!officeSnapshot.exists()) {
+    await setDoc(officeRef, {
+      ...DEFAULT_SETTINGS,
+      updatedAt: serverTimestamp()
+    });
+  }
+}
+
+async function connectWorkspace(user) {
+  stopCloudListeners();
+  currentUser = user;
+  jobs = [];
+  settings = { ...DEFAULT_SETTINGS };
+  channelConnections = {};
+  renderYoutubeConnections();
+  $('appShell').classList.remove('hidden');
+  $('authScreen').classList.add('hidden');
+  $('setupScreen').classList.add('hidden');
+  $('todayText').textContent = new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta'
+  }).format(new Date());
+  $('userMenu').textContent = (user.displayName || user.email || 'A').slice(0, 1).toUpperCase();
+  applySettingsToForm();
+  render();
+
+  try {
+    await ensureUserDocuments(user);
+    const jobsRef = collection(db, 'users', user.uid, 'jobs');
+    stopJobsListener = onSnapshot(query(jobsRef, orderBy('createdAt', 'desc')), (snapshot) => {
+      jobs = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+      render();
+    }, (error) => {
+      console.error('Firestore jobs listener:', error);
+      showToast('Tidak dapat membaca antrean. Periksa Firestore Rules.', true);
+    });
+
+    const officeRef = doc(db, 'users', user.uid, 'settings', 'office');
+    stopSettingsListener = onSnapshot(officeRef, (snapshot) => {
+      if (snapshot.exists()) {
+        settings = { ...DEFAULT_SETTINGS, ...snapshot.data() };
+        applySettingsToForm();
+        updateOperatingMode();
+      }
+    }, (error) => {
+      console.error('Firestore settings listener:', error);
+      showToast('Tidak dapat membaca pengaturan cloud. Periksa Firestore Rules.', true);
+    });
+
+    const youtubeOAuthRef = doc(db, 'users', user.uid, 'settings', 'youtubeOAuth');
+    stopYoutubeOAuthListener = onSnapshot(youtubeOAuthRef, (snapshot) => {
+      applyYoutubeOAuthToForm(snapshot.exists() ? snapshot.data() : null);
+    }, (error) => {
+      console.error('Firestore YouTube OAuth settings listener:', error);
+      const message = $('youtubeOAuthMessage');
+      message.textContent = 'Tidak dapat membaca konfigurasi OAuth. Periksa Firestore Rules v1.1.';
+      message.classList.add('error-text');
+    });
+
+    const channelsRef = collection(db, 'users', user.uid, 'channels');
+    stopChannelsListener = onSnapshot(channelsRef, (snapshot) => {
+      channelConnections = {};
+      snapshot.docs.forEach((item) => { channelConnections[item.id] = item.data(); });
+      renderYoutubeConnections();
+      render();
+    }, (error) => {
+      console.error('Firestore channel listener:', error);
+      showToast('Tidak dapat membaca status channel. Periksa Firestore Rules.', true);
+    });
+    checkYoutubeWorker();
+  } catch (error) {
+    console.error('Workspace initialization:', error);
+    showToast('Gagal menyiapkan data akun. Pastikan Firestore sudah dibuat dan Rules sudah dipasang.', true);
+  }
+}
+
+async function handleGoogleSignIn() {
+  const button = $('googleSignIn');
+  button.disabled = true;
+  setAuthMessage('Menghubungkan ke Google…');
+
+  try {
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      setAuthMessage('Mengarahkan ke halaman login Google…');
+      await signInWithRedirect(auth, googleProvider);
+      return;
+    }
+    await signInWithPopup(auth, googleProvider);
+  } catch (error) {
+    console.error('Google sign-in:', error);
+    setAuthMessage(explainAuthError(error), true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function openJobDialog() {
+  $('jobForm').reset();
+  $('jobDate').value = '';
+  $('jobStatus').value = 'Ide';
+  $('jobDialog').showModal();
+}
+
+async function saveJob(event) {
+  event.preventDefault();
+  if (!currentUser) return;
+  const title = $('jobTitle').value.trim();
+  if (!title) return;
+  const saveButton = $('saveJob');
+  saveButton.disabled = true;
+  saveButton.textContent = 'Menyimpan…';
+  try {
+    await addDoc(collection(db, 'users', currentUser.uid, 'jobs'), {
+      title,
+      channelId: $('jobChannel').value,
+      format: $('jobFormat').value,
+      status: $('jobStatus').value,
+      targetDate: $('jobDate').value || '',
+      notes: $('jobNotes').value.trim(),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    $('jobDialog').close();
+    showView('production');
+    showToast('Konten berhasil disimpan ke cloud.');
+  } catch (error) {
+    console.error('Save job:', error);
+    showToast('Konten gagal disimpan. Periksa Firestore Rules dan koneksi.', true);
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = 'Simpan ke cloud';
+  }
+}
+
+async function cycleJobStatus(jobId) {
+  const job = jobs.find((item) => item.id === jobId);
+  if (!job || !currentUser) return;
+  const index = STATUS_ORDER.indexOf(job.status);
+  const nextStatus = STATUS_ORDER[(index + 1 + STATUS_ORDER.length) % STATUS_ORDER.length];
+  try {
+    await updateDoc(doc(db, 'users', currentUser.uid, 'jobs', jobId), {
+      status: nextStatus,
+      updatedAt: serverTimestamp()
+    });
+    showToast(`Status diperbarui: ${STATUS_LABEL[nextStatus]}.`);
+  } catch (error) {
+    console.error('Update job:', error);
+    showToast('Status gagal diperbarui. Periksa Firestore Rules.', true);
+  }
+}
+
+async function removeJob(jobId) {
+  if (!currentUser || !confirm('Hapus ide konten ini dari cloud? Tindakan ini tidak dapat dibatalkan.')) return;
+  try {
+    await deleteDoc(doc(db, 'users', currentUser.uid, 'jobs', jobId));
+    showToast('Konten dihapus.');
+  } catch (error) {
+    console.error('Delete job:', error);
+    showToast('Konten gagal dihapus.', true);
+  }
+}
+
+async function saveOfficeSettings() {
+  if (!currentUser) return;
+  const officeSettings = {
+    officeName: $('officeName').value.trim() || DEFAULT_SETTINGS.officeName,
+    dailyTarget: Number($('dailyTarget').value),
+    publishMode: $('publishMode').value,
+    timezone: 'Asia/Jakarta',
+    pauseSunday: $('pauseSunday').checked,
+    updatedAt: serverTimestamp()
+  };
+  try {
+    await setDoc(doc(db, 'users', currentUser.uid, 'settings', 'office'), officeSettings);
+    $('settingsMessage').textContent = 'Pengaturan berhasil disimpan ke cloud.';
+    showToast('Pengaturan kantor tersimpan.');
+  } catch (error) {
+    console.error('Save settings:', error);
+    $('settingsMessage').textContent = 'Gagal menyimpan. Periksa Firestore Rules.';
+    showToast('Pengaturan gagal disimpan.', true);
+  }
+}
+
+function exportBackup() {
+  const backup = {
+    app: 'AI Content Factory',
+    exportedAt: new Date().toISOString(),
+    account: currentUser?.email || null,
+    settings: { ...settings },
+    jobs: jobs.map(({ id, ...job }) => ({ id, ...job }))
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `ai-content-factory-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  showToast('Backup JSON diunduh ke perangkat.');
+}
+
+async function handleSignOut() {
+  if (!auth) return;
+  try {
+    await signOut(auth);
+  } catch (error) {
+    showToast('Tidak dapat keluar dari akun. Coba lagi.', true);
+  }
+}
+
+function initializeAppUI() {
+  $('googleSignIn').addEventListener('click', handleGoogleSignIn);
+  $('quickAdd').addEventListener('click', openJobDialog);
+  $('addJob').addEventListener('click', openJobDialog);
+  $('closeDialog').addEventListener('click', () => $('jobDialog').close());
+  $('cancelDialog').addEventListener('click', () => $('jobDialog').close());
+  $('jobForm').addEventListener('submit', saveJob);
+  $('saveSettings').addEventListener('click', saveOfficeSettings);
+  $('saveYoutubeOAuth').addEventListener('click', saveYoutubeOAuthConfig);
+  $('youtubeConnections').addEventListener('click', (event) => {
+    const connectButton = event.target.closest('[data-connect-channel]');
+    const refreshButton = event.target.closest('[data-refresh-channel]');
+    if (connectButton) connectYoutubeChannel(connectButton.dataset.connectChannel);
+    if (refreshButton) refreshYoutubeChannelStatus(refreshButton.dataset.refreshChannel);
+  });
+  $('checkWorkerButton').addEventListener('click', async () => {
+    const online = await checkYoutubeWorker();
+    showToast(online ? 'Windows Production Worker terdeteksi.' : 'Worker belum berjalan. Jalankan START-WORKER.bat di komputer Windows.', !online);
+  });
+  $('signOut').addEventListener('click', handleSignOut);
+  $('userMenu').addEventListener('click', () => showToast(currentUser?.email || 'Akun pemilik'));
+  $('exportData').addEventListener('click', exportBackup);
+
+  document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.view)));
+  document.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.go)));
+  $('allJobs').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    if (button.dataset.action === 'cycle') cycleJobStatus(button.dataset.id);
+    if (button.dataset.action === 'delete') removeJob(button.dataset.id);
+  });
+}
+
+async function start() {
+  initializeAppUI();
+  if (!firebaseConfigured) {
+    $('setupScreen').classList.remove('hidden');
+    return;
+  }
+
+  try {
+    const [appModule, authModule, firestoreModule] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js')
+    ]);
+    ({ initializeApp } = appModule);
+    ({ getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup,
+      signInWithRedirect, getRedirectResult, signOut } = authModule);
+    ({ getFirestore, doc, getDoc, setDoc, collection, addDoc, updateDoc, deleteDoc,
+      query, orderBy, onSnapshot, serverTimestamp } = firestoreModule);
+
+    const firebaseApp = initializeApp(firebaseConfig);
+    auth = getAuth(firebaseApp);
+    db = getFirestore(firebaseApp);
+    googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+    $('authScreen').classList.remove('hidden');
+    try {
+      await getRedirectResult(auth);
+    } catch (error) {
+      console.error('Google redirect result:', error);
+      setAuthMessage(explainAuthError(error), true);
+    }
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        await connectWorkspace(user);
+      } else {
+        stopCloudListeners();
+        currentUser = null;
+        jobs = [];
+        $('appShell').classList.add('hidden');
+        $('authScreen').classList.remove('hidden');
+      }
+    });
+  } catch (error) {
+    console.error('Firebase initialization:', error);
+    $('setupScreen').classList.remove('hidden');
+    $('setupScreen').querySelector('.notice').innerHTML = '<strong>Gagal menginisialisasi Firebase.</strong><p>Periksa kembali konfigurasi Firebase pada bagian JAVASCRIPT di index.html dan koneksi internet. Jangan menempelkan service account key di file ini.</p>';
+  }
+}
+
+start();
+
+  </script>
+</body>
+</html>
