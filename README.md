@@ -1,0 +1,1 @@
+# model-kantor-AI-clasic-
